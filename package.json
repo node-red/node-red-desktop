@@ -1,11 +1,20 @@
 {
   "name": "node-red-installer",
-  "version": "2.2.2",
+  "version": "4.1.5",
   "main": "main.js",
+  "engines": {
+    "node": ">=22"
+  },
   "build": {
     "appId": "com.electron.node-red",
-    "productName": "Node-RED",
-    "asar": false,
+    "productName": "AgentOS",
+    "asar": true,
+    "asarUnpack": [
+      "build/**",
+      "theme/**",
+      "node_modules/@node-red/**",
+      "node_modules/@node-red-contrib-themes/**"
+    ],
     "files": [
       "**/*",
       {
@@ -13,8 +22,16 @@
         "to": "node_modules/@node-red"
       },
       {
+        "from": "node_modules/@node-red-contrib-themes",
+        "to": "node_modules/@node-red-contrib-themes"
+      },
+      {
         "from": "build",
         "to": "build"
+      },
+      {
+        "from": "theme",
+        "to": "theme"
       }
     ],
     "win": {
@@ -50,22 +67,27 @@
   },
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder"
+    "rebrand": "node scripts/rebrand.js",
+    "build": "node scripts/rebrand.js && electron-builder"
   },
   "dependencies": {
-    "electron-log": "4.4.6",
-    "node-red": "2.2.2"
+    "@node-red-contrib-themes/theme-collection": "^4.1.1",
+    "electron-log": "5.4.3",
+    "node-red": "4.1.5"
   },
   "devDependencies": {
-    "electron": "17.0.0",
-    "electron-builder": "22.14.2"
+    "electron": "35.7.5",
+    "electron-builder": "26.7.0"
   },
-  "description": "Node-RED installer",
+  "description": "AgentOS with WebOS Edge Node browser services",
   "keywords": [
     "node-red",
     "installer",
     "standalone",
-    "electron"
+    "electron",
+    "webos",
+    "edge-node",
+    "puppeteer"
   ],
   "license": "Apache-2.0",
   "homepage": "https://nodered.org",
